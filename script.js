@@ -18,7 +18,6 @@ const WA='https://wa.me/'+CFG.wa,LOGO="assets/logo.jpg";
 $$('[data-logo]').forEach(i=>i.src=LOGO);$('#fav').href=LOGO;
 $('#hh').innerHTML='Halo semua, saya <span class="gt">'+CFG.name+'</span>';
 $('#hp').textContent=CFG.intro;$('#abT').textContent=CFG.about;$('#abL').textContent=CFG.lokasi;$('#abW').textContent='+'+CFG.wa;
-$('#abY').textContent=CFG.stats[1][0]+'+ '+CFG.stats[1][1];
 const IC={html:'<img src="assets/html.png" alt="HTML">',css:'<img src="assets/css.png" alt="CSS">',js:'<img src="assets/js.png" alt="JavaScript">',java:'<img src="assets/java.png" alt="Java">'};
 $('#hire').href=WA;$('#cw').href=WA;
 $('#st').innerHTML=CFG.stats.map((x,i)=>`<div class="glass stat rv" style="--d:${.1*i+.2}s"><b data-n="${x[0]}" data-s="${x[2]||''}">0${x[2]||''}</b><span>${x[1]}</span></div>`).join('');
@@ -38,6 +37,14 @@ $('#sk').innerHTML=CFG.skills.map((x,i)=>`<div class="glass rv" style="--d:${.07
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
  /* cadangan: kalau browser menahan autoplay, mulai di sentuhan pertama di mana saja */
  ['pointerdown','touchstart','scroll'].forEach(t=>addEventListener(t,function f(){if(d.paused)go();removeEventListener(t,f)},{passive:true,once:true}));
+})();
+
+/* video tentang saya: autoplay, loop, mute, tidak bisa diklik; berhenti saat di luar layar */
+(function(){const d=$('#abVid');if(!d)return;d.muted=true;d.defaultMuted=true;d.volume=0;
+ const go=()=>{const p=d.play();if(p&&p.catch)p.catch(()=>{})};
+ go();d.addEventListener('canplay',go);
+ new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?go():d.pause()),{threshold:.1}).observe(d);
+ ['pointerdown','touchstart'].forEach(t=>addEventListener(t,function f(){if(d.paused&&d.getBoundingClientRect().bottom>0)go();removeEventListener(t,f)},{passive:true,once:true}));
 })();
 
 /* animasi saat scroll: muncul, hitung angka, progress bar, orb parallax */
