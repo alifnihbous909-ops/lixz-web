@@ -96,3 +96,21 @@ nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .mp.playing .wv i{opacity:1;animation:wv 1s ease-in-out infinite}
 @keyframes wv{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.mp.playing .wv i{animation:none;transform:scaleY(.6)}}
+
+/* ===== Project: kartu foto + detail ===== */
+button.pj{display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
+.pj .th{overflow:hidden;font-size:0}
+.pj .th img{width:100%;height:100%;object-fit:cover;display:block}
+.pj span{color:var(--gold)}
+.pjov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+.pjov.on{opacity:1;pointer-events:auto}
+.pjsh{position:relative;width:100%;max-width:620px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#2a0907,#0b0405 40%);border:1px solid rgba(255,90,70,.4);border-bottom:0;border-radius:28px 28px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));color:var(--fg);transform:translateY(40px);transition:transform .3s}
+.pjov.on .pjsh{transform:none}
+.pjx{position:sticky;top:0;float:right;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.pjvid{display:block;width:100%;max-height:60vh;background:#000;border-radius:18px;margin-top:6px}
+.pjsh h3{margin:16px 0 6px;font-size:24px}
+.pjsh p{margin:0 0 12px;line-height:1.6;color:var(--mut);font-size:14.5px}
+.pjh{margin:18px 0 8px;font-size:15px;color:var(--gold)}
+.pjg{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.pjg h4{margin:0 0 4px;font-size:14px;color:var(--blue)}
+.pjsh ul{margin:0;padding-left:20px;line-height:1.7;color:var(--mut);font-size:13.5px}

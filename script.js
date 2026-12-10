@@ -9,7 +9,16 @@ const CFG={
  stats:[[1,'Project Selesai',''],[1,'Tahun Pengalaman','+']],
  lokasi:'Bandung, Jawa Barat',
  services:[['assets/service-web.png','Web Development','Website cepat, responsif, dan rapi.',['HTML','CSS','JS']],['assets/service-ui.png','UI/UX Design','Tampilan modern yang nyaman dipakai.',['Figma','Glass UI']],['assets/service-landing.png','Landing Page','Halaman promosi yang menarik pengunjung.',['Promo','Brand']]],
- projects:[['🧩','Project 1','Deskripsi singkat project.']],
+ projects:[{
+  img:'assets/project-lixz-tools.jpg',
+  title:'LIXZ Tools',
+  short:'Aplikasi Android serba guna berisi 16 tools dalam satu tempat.',
+  video:'assets/lixz-tools-demo.mp4',
+  desc:'LIXZ Tools adalah aplikasi Android yang saya buat menggunakan bahasa Java. Di dalamnya ada banyak tools yang sering dipakai sehari-hari, mulai dari downloader media sosial, pembuat gambar dan quotes, sampai utilitas seperti QR Generator dan Speed Test. Semua tools dikelompokkan per kategori sehingga mudah dicari, dengan tampilan gelap yang rapi dan nyaman di layar HP.',
+  tags:['Java','Android','Tools','UI Dark'],
+  groups:[['Downloader','TikTok tanpa watermark (MP4)','Instagram foto & video HD','YouTube video & audio (MP4 / MP3)'],['Maker','Hapus Latar foto orang','IQChat gaya iPhone','Anime Quotes','Windows Quotes'],['Tools','Meta Data (info file & lokasi)','Kalkulator','QR Generator','Musik & YouTube Musik','Foto ke Link & Video ke Link','Speed Test','Pembaca Kode HTML/CSS/JS'],['AI','Kerjakan Soal: foto soal, AI yang menjawab']],
+  info:['Header animasi dengan mini player musik','Kartu profil: perangkat, baterai, role, dan status online','Filter kategori: Semua, Downloader, Maker, Tools']
+ }],
  skills:[['html','HTML'],['css','CSS'],['js','JavaScript'],['java','Java']]
 };
 /* ================================================ */
@@ -21,7 +30,37 @@ const IC={html:'<img src="assets/html.png" alt="HTML">',css:'<img src="assets/cs
 $('#hire').href=WA;$('#cw').href=WA;
 $('#st').innerHTML=CFG.stats.map((x,i)=>`<div class="glass stat rv" style="--d:${.1*i+.2}s"><b data-n="${x[0]}" data-s="${x[2]||''}">0${x[2]||''}</b><span>${x[1]}</span></div>`).join('');
 $('#sv').innerHTML=CFG.services.map((x,i)=>`<div class="glass sv rv" style="--d:${.12*i}s"><div class="ic"><img src="${x[0]}" alt="${x[1]}"></div><b>${x[1]}</b><p style="font-size:13px;margin-top:4px">${x[2]}</p><div class="tags">${x[3].map(t=>'<em>'+t+'</em>').join('')}</div></div>`).join('');
-$('#pj').innerHTML=CFG.projects.map((x,i)=>`<div class="glass pj rv" style="--d:${.12*i}s"><div class="th">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+$('#pj').innerHTML=CFG.projects.map((x,i)=>`<button type="button" class="glass pj rv" data-i="${i}" style="--d:${.12*i}s" aria-label="Lihat deskripsi ${x.title}"><div class="th"><img src="${x.img}" alt="${x.title}" loading="lazy"></div><b>${x.title}</b><span>Klik untuk melihat deskripsi →</span></button>`).join('');
+
+/* detail project: klik kartu -> video (dengan suara) + deskripsi */
+(function(){
+ const ov=document.createElement('div');ov.className='pjov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+ ov.innerHTML='<div class="pjsh" id="pjsh"></div>';document.body.appendChild(ov);
+ const sh=ov.firstChild;let opener=null,bgmWas=false;
+ const bgm=()=>$('#bgm');
+ function open(i,btn){const x=CFG.projects[i];if(!x)return;opener=btn;
+  sh.innerHTML=`<button class="pjx" type="button" aria-label="Tutup">&times;</button>
+  <video class="pjvid" src="${x.video}" poster="${x.img}" controls playsinline preload="metadata"></video>
+  <h3>${x.title}</h3><p>${x.desc}</p>
+  <div class="tags" style="justify-content:flex-start">${x.tags.map(t=>'<em>'+t+'</em>').join('')}</div>
+  <h4 class="pjh">Fitur Tools</h4>
+  ${x.groups.map(g=>'<div class="pjg"><h4>'+g[0]+'</h4><ul>'+g.slice(1).map(l=>'<li>'+l+'</li>').join('')+'</ul></div>').join('')}
+  <h4 class="pjh">Tampilan Aplikasi</h4><ul class="pjl">${x.info.map(l=>'<li>'+l+'</li>').join('')}</ul>`;
+  sh.scrollTop=0;sh.querySelector('.pjx').onclick=close;
+  const a=bgm();bgmWas=!!(a&&!a.paused);if(bgmWas)a.pause();
+  $('#app').style.overflow='hidden';ov.classList.add('on');
+  const v=sh.querySelector('video'),p=v.play();if(p&&p.catch)p.catch(()=>{});
+  sh.querySelector('.pjx').focus({preventScroll:true})}
+ function close(){if(!ov.classList.contains('on'))return;
+  const v=sh.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}
+  ov.classList.remove('on');$('#app').style.overflow='';
+  const a=bgm();if(bgmWas&&a){const p=a.play();if(p&&p.catch)p.catch(()=>{})}bgmWas=false;
+  if(opener)opener.focus({preventScroll:true})}
+ $('#pj').addEventListener('click',e=>{const b=e.target.closest('.pj');if(b)open(+b.dataset.i,b)});
+ ov.addEventListener('click',e=>{if(e.target===ov)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){const v=sh.querySelector('video');if(v)v.pause()}});
+})();
 $('#sk').innerHTML=CFG.skills.map((x,i)=>`<div class="glass rv" style="--d:${.07*i}s"><span class="si">${IC[x[0]]}</span>${x[1]}</div>`).join('');
 
 /* video paling atas: autoplay, loop, tanpa kontrol, tidak bisa diklik */
