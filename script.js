@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const CFG={
  video:'https://files.catbox.moe/1jdddn.mp4',                       /* link publik video (.mp4 langsung, atau link YouTube) */
  wa:'6281312933644',
- name:'Lynxz',
+ name:'Alif',
  intro:'Saya developer yang fokus membuat website modern, responsif, dan efisien.',
  stats:[[1,'Project Selesai',''],[1,'Tahun Pengalaman','+']],
  lokasi:'Bandung, Jawa Barat',
