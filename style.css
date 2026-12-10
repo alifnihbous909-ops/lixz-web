@@ -57,7 +57,8 @@ nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .btn.in2{width:auto;display:inline-flex;padding:0 26px;background:linear-gradient(135deg,hsl(var(--h) 90% 55% / .9),hsl(calc(var(--h) + 8) 80% 42% / .65));color:#fff}
 .pt{position:relative;border-radius:30px;padding:10px;max-width:300px;margin:0 auto;width:100%}
 .pt img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;display:block}
-.pt video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.pt.vpt{max-width:100%}
+.pt video{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:22px;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
 .pt video::-webkit-media-controls,.pt video::-webkit-media-controls-enclosure{display:none!important}
 .av.blank{display:grid;place-items:center;background:#6a7175;overflow:hidden;margin-left:auto;margin-right:auto}.av.blank svg{width:100%;height:100%;display:block}
 .bd{position:absolute;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600}
@@ -65,7 +66,7 @@ nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .ab{display:grid;gap:18px;align-items:center}
 @media(min-width:700px){.ab{grid-template-columns:.8fr 1.2fr}}
 .row{padding:14px 16px;border-radius:20px;margin-top:10px;display:flex;gap:12px;align-items:center}
-.row i{font-style:normal;font-size:20px}.row b{display:block;font-size:14px}.row span{font-size:13px;color:var(--mut)}
+.row i{font-style:normal;font-size:20px;width:34px;height:34px;flex:none;display:grid;place-items:center}.row i img{width:100%;height:100%;object-fit:contain;display:block}.row b{display:block;font-size:14px}.row span{font-size:13px;color:var(--mut)}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .sv{padding:20px;text-align:center;transition:transform .35s,border-color .35s}.sv:hover{transform:translateY(-6px);border-color:var(--gold)}
 .sv .ic{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;overflow:hidden;background:#000;box-shadow:0 0 26px hsl(var(--h) 90% 55% / .55)}

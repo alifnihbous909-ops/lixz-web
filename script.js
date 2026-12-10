@@ -8,7 +8,6 @@ const CFG={
  intro:'Saya developer yang fokus membuat website modern, responsif, dan efisien.',
  stats:[[1,'Project Selesai',''],[1,'Tahun Pengalaman','+']],
  lokasi:'Bandung, Jawa Barat',
- about:'Ceritakan singkat tentang diri kamu di sini: pengalaman, cara kerja, dan apa yang kamu cari.',
  services:[['assets/service-web.png','Web Development','Website cepat, responsif, dan rapi.',['HTML','CSS','JS']],['assets/service-ui.png','UI/UX Design','Tampilan modern yang nyaman dipakai.',['Figma','Glass UI']],['assets/service-landing.png','Landing Page','Halaman promosi yang menarik pengunjung.',['Promo','Brand']]],
  projects:[['🧩','Project 1','Deskripsi singkat project.']],
  skills:[['html','HTML'],['css','CSS'],['js','JavaScript'],['java','Java']]
@@ -17,7 +16,7 @@ const CFG={
 const WA='https://wa.me/'+CFG.wa,LOGO="assets/logo.jpg";
 $$('[data-logo]').forEach(i=>i.src=LOGO);$('#fav').href=LOGO;
 $('#hh').innerHTML='Halo semua, saya <span class="gt">'+CFG.name+'</span>';
-$('#hp').textContent=CFG.intro;$('#abT').textContent=CFG.about;$('#abL').textContent=CFG.lokasi;$('#abW').textContent='+'+CFG.wa;
+$('#hp').textContent=CFG.intro;$('#abL').textContent=CFG.lokasi;$('#abW').textContent='+'+CFG.wa;
 const IC={html:'<img src="assets/html.png" alt="HTML">',css:'<img src="assets/css.png" alt="CSS">',js:'<img src="assets/js.png" alt="JavaScript">',java:'<img src="assets/java.png" alt="Java">'};
 $('#hire').href=WA;$('#cw').href=WA;
 $('#st').innerHTML=CFG.stats.map((x,i)=>`<div class="glass stat rv" style="--d:${.1*i+.2}s"><b data-n="${x[0]}" data-s="${x[2]||''}">0${x[2]||''}</b><span>${x[1]}</span></div>`).join('');
