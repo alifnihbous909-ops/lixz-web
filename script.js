@@ -46,6 +46,21 @@ $('#sk').innerHTML=CFG.skills.map((x,i)=>`<div class="glass rv" style="--d:${.07
  ['pointerdown','touchstart'].forEach(t=>addEventListener(t,function f(){if(d.paused&&d.getBoundingClientRect().bottom>0)go();removeEventListener(t,f)},{passive:true,once:true}));
 })();
 
+/* musik latar: selalu mulai dalam keadaan berhenti, harus diklik dulu untuk memutar */
+(function(){const a=$('#bgm'),mp=$('#mp'),pb=$('#mpPlay'),lb=$('#mpLoop');if(!a||!mp)return;
+ a.loop=true;
+ const ui=()=>{mp.classList.toggle('playing',!a.paused);pb.setAttribute('aria-label',a.paused?'Putar musik':'Hentikan musik')};
+ const stop=()=>{a.pause();try{a.currentTime=0}catch(e){}ui()};
+ pb.addEventListener('click',()=>{if(a.paused){const p=a.play();if(p&&p.catch)p.catch(ui)}else stop()});
+ lb.addEventListener('click',()=>{a.loop=!a.loop;lb.classList.toggle('on',a.loop)});
+ ['play','pause','ended'].forEach(t=>a.addEventListener(t,ui));
+ /* keluar dari web (pindah aplikasi/tab/tutup) -> berhenti, masuk lagi harus klik lagi */
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ addEventListener('pagehide',stop);
+ addEventListener('pageshow',e=>{if(e.persisted)stop()});
+ ui();
+})();
+
 /* animasi saat scroll: muncul, hitung angka, progress bar, orb parallax */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vis');io.unobserve(e.target);
  const n=e.target.querySelector('[data-n]');if(n){const to=+n.dataset.n,t0=performance.now();

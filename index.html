@@ -2,7 +2,22 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>lixz</title>
+<title>Portofolio Alif</title>
+<meta name="description" content="Portofolio Alif: developer yang fokus membuat website modern, responsif, dan efisien.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Portofolio Alif">
+<meta property="og:title" content="Portofolio Alif">
+<meta property="og:description" content="Developer yang fokus membuat website modern, responsif, dan efisien.">
+<meta property="og:url" content="https://lixz.netlify.app/">
+<meta property="og:image" content="https://lixz.netlify.app/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portofolio Alif">
+<meta name="twitter:description" content="Developer yang fokus membuat website modern, responsif, dan efisien.">
+<meta name="twitter:image" content="https://lixz.netlify.app/assets/og-image.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070304">
 <link rel="icon" id="fav" href="assets/logo.jpg">
@@ -18,6 +33,12 @@
   <div class="glass vid rv" id="vid"></div>
   <div class="hg rv">
    <div class="wl">Selamat datang</div>
+   <div class="mp" id="mp">
+    <button class="fx mpb" id="mpPlay" type="button" aria-label="Putar musik"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.6"/></svg></button>
+    <div class="wv" aria-hidden="true"><i style="animation-duration:0.8s;animation-delay:-0.0s"></i><i style="animation-duration:0.55s;animation-delay:-0.11s"></i><i style="animation-duration:0.95s;animation-delay:-0.22s"></i><i style="animation-duration:0.65s;animation-delay:-0.33s"></i><i style="animation-duration:1.0s;animation-delay:-0.44s"></i><i style="animation-duration:0.6s;animation-delay:-0.55s"></i><i style="animation-duration:0.9s;animation-delay:-0.66s"></i><i style="animation-duration:0.7s;animation-delay:-0.77s"></i><i style="animation-duration:1.05s;animation-delay:-0.88s"></i><i style="animation-duration:0.6s;animation-delay:-0.99s"></i><i style="animation-duration:0.85s;animation-delay:-1.1s"></i></div>
+    <button class="fx mpb mpl on" id="mpLoop" type="button" aria-label="Ulangi musik"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4.5V9h-4.5"/></svg></button>
+    <audio id="bgm" src="assets/sesi-potret.mp3" preload="metadata" loop></audio>
+   </div>
    <h1 id="hh"></h1>
    <p id="hp"></p>
    <div class="stats" id="st"></div>
