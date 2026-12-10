@@ -9,7 +9,7 @@ const CFG={
  stats:[[1,'Project Selesai',''],[1,'Tahun Pengalaman','+']],
  lokasi:'Bandung, Jawa Barat',
  about:'Ceritakan singkat tentang diri kamu di sini: pengalaman, cara kerja, dan apa yang kamu cari.',
- services:[['💻','Web Development','Website cepat, responsif, dan rapi.',['HTML','CSS','JS']],['🎨','UI/UX Design','Tampilan modern yang nyaman dipakai.',['Figma','Glass UI']],['🚀','Landing Page','Halaman promosi yang menarik pengunjung.',['Promo','Brand']]],
+ services:[['assets/service-web.png','Web Development','Website cepat, responsif, dan rapi.',['HTML','CSS','JS']],['assets/service-ui.png','UI/UX Design','Tampilan modern yang nyaman dipakai.',['Figma','Glass UI']],['assets/service-landing.png','Landing Page','Halaman promosi yang menarik pengunjung.',['Promo','Brand']]],
  projects:[['🧩','Project 1','Deskripsi singkat project.']],
  skills:[['html','HTML'],['css','CSS'],['js','JavaScript'],['java','Java']]
 };
@@ -22,16 +22,23 @@ $('#abY').textContent=CFG.stats[1][0]+'+ '+CFG.stats[1][1];
 const IC={html:'<img src="assets/html.png" alt="HTML">',css:'<img src="assets/css.png" alt="CSS">',js:'<img src="assets/js.png" alt="JavaScript">',java:'<img src="assets/java.png" alt="Java">'};
 $('#hire').href=WA;$('#cw').href=WA;
 $('#st').innerHTML=CFG.stats.map((x,i)=>`<div class="glass stat rv" style="--d:${.1*i+.2}s"><b data-n="${x[0]}" data-s="${x[2]||''}">0${x[2]||''}</b><span>${x[1]}</span></div>`).join('');
-$('#sv').innerHTML=CFG.services.map((x,i)=>`<div class="glass sv rv" style="--d:${.12*i}s"><div class="ic">${x[0]}</div><b>${x[1]}</b><p style="font-size:13px;margin-top:4px">${x[2]}</p><div class="tags">${x[3].map(t=>'<em>'+t+'</em>').join('')}</div></div>`).join('');
+$('#sv').innerHTML=CFG.services.map((x,i)=>`<div class="glass sv rv" style="--d:${.12*i}s"><div class="ic"><img src="${x[0]}" alt="${x[1]}"></div><b>${x[1]}</b><p style="font-size:13px;margin-top:4px">${x[2]}</p><div class="tags">${x[3].map(t=>'<em>'+t+'</em>').join('')}</div></div>`).join('');
 $('#pj').innerHTML=CFG.projects.map((x,i)=>`<div class="glass pj rv" style="--d:${.12*i}s"><div class="th">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
 $('#sk').innerHTML=CFG.skills.map((x,i)=>`<div class="glass rv" style="--d:${.07*i}s"><span class="si">${IC[x[0]]}</span>${x[1]}</div>`).join('');
 
-/* video paling atas */
+/* video paling atas: autoplay, loop, tanpa kontrol, tidak bisa diklik */
 (function(){const v=$('#vid'),u=CFG.video.trim();
  if(!u){v.innerHTML='<div class="ph"><b>🎬 Video belum diisi</b>Tempel link publik video di <code>CFG.video</code></div>';return}
  const y=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
- v.innerHTML=y?`<iframe src="https://www.youtube.com/embed/${y[1]}?mute=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`
-  :`<video src="${u.replace(/"/g,'&quot;')}" controls muted playsinline preload="metadata"></video>`;const d=v.querySelector("video");if(d){d.muted=true;d.volume=0;d.addEventListener("volumechange",()=>{if(!d.muted)d.muted=true})}})();
+ if(y){v.innerHTML=`<iframe src="https://www.youtube.com/embed/${y[1]}?autoplay=1&mute=1&loop=1&playlist=${y[1]}&controls=0&modestbranding=1&playsinline=1&rel=0" allow="autoplay;encrypted-media" tabindex="-1"></iframe>`;return}
+ v.innerHTML=`<video src="${u.replace(/"/g,'&quot;')}" autoplay loop muted playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>`;
+ const d=v.querySelector('video');d.muted=true;d.defaultMuted=true;d.volume=0;
+ const go=()=>{const p=d.play();if(p&&p.catch)p.catch(()=>{})};
+ go();d.addEventListener('canplay',go);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+ /* cadangan: kalau browser menahan autoplay, mulai di sentuhan pertama di mana saja */
+ ['pointerdown','touchstart','scroll'].forEach(t=>addEventListener(t,function f(){if(d.paused)go();removeEventListener(t,f)},{passive:true,once:true}));
+})();
 
 /* animasi saat scroll: muncul, hitung angka, progress bar, orb parallax */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('vis');io.unobserve(e.target);
